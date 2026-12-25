@@ -1,24 +1,22 @@
-{% layout none %}
-# {{ shop.name }}
+# {{ agents.store_name }}
 
-> Official multi-locale commerce directory for AI shopping agents (ChatGPT, Claude, Perplexity & Shopify WebMCP).
-> Storefront: https://{{ shop.domain }}/
+> Agent-discovery summary. The canonical full description lives at {{ agents.store_url }}/agents.md.
+> Tip: In Shopify's 2026 Liquid spec, edit `templates/agents.md.liquid` to customize `/agents.md`, `/llms.txt`, and `/llms-full.txt` together. Only use `templates/llms.txt.liquid` when `/llms.txt` needs to diverge from `/agents.md`.
+> Restricted context: only `request` and `agents.*` are available (`shop`, `collections`, and `shop.published_locales` render blank).
 
-## Core Storefront & Top Collections (Auto-Synced)
-- [Homepage](https://{{ shop.domain }}/)
-- [All Products](https://{{ shop.domain }}/collections/all)
-{% for collection in collections limit: 12 %}
-- [{{ collection.title }}](https://{{ shop.domain }}{{ collection.url }})
-{% endfor %}
-- [XML Sitemap](https://{{ shop.domain }}/sitemap.xml)
+## Commerce Protocol (UCP & MCP)
+- UCP discovery: {{ agents.ucp_discovery_url }}
+- MCP endpoint: {{ agents.mcp_endpoint_url }}
+- XML Sitemap: {{ agents.sitemap_url }}
+- Primary currency: {{ agents.currency }}
 
-## Regional Storefronts (Edit to Match Your Active Shopify Markets)
-{% for locale in shop.published_locales %}
-- [{{ locale.endonym_name }} ({{ locale.iso_code | upcase }})](https://{{ shop.domain }}{{ locale.root_url }})
-{% endfor %}
+## Storefront & Localized Markets (List Explicitly)
+- Primary Storefront: {{ agents.store_url }}/
+- All Products: {{ agents.store_url }}/collections/all
+- Germany (DE): {{ agents.store_url }}/de
+- France (FR): {{ agents.store_url }}/fr
+- Japan (JA): {{ agents.store_url }}/ja
 
-## Shipping, Warranty & Returns
-- Replace this line with your regional warehouse fulfillment speed, EU/JP warranty terms, and supported local payment methods (Klarna, Apple Pay, iDEAL, etc.).
-- [Shipping Policy](https://{{ shop.domain }}/policies/shipping-policy)
-- [Refund Policy](https://{{ shop.domain }}/policies/refund-policy)
-- [Contact Support](https://{{ shop.domain }}/pages/contact)
+## Policies
+- [Shipping Policy]({{ agents.store_url }}/policies/shipping-policy)
+- [Refund Policy]({{ agents.store_url }}/policies/refund-policy)

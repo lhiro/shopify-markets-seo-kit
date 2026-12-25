@@ -10,7 +10,8 @@ Open-source Liquid templates, technical SEO diagnostic checklists, and 2026 live
 
 | File | Purpose |
 | :--- | :--- |
-| [`templates/llms.txt.liquid`](./templates/llms.txt.liquid) | **2026 Native Shopify `/llms.txt` Override** — replaces Shopify’s generic WebMCP boilerplate cleanly (since Shopify platform-level `HTTP 200` overrides silently break Admin URL Redirects). |
+| [`templates/agents.md.liquid`](./templates/agents.md.liquid) | **2026 Canonical Shopify Agent Discovery Override** — controls `/agents.md`, `/llms.txt`, and `/llms-full.txt` together using Shopify's restricted `agents.*` Liquid context (`shop`, `collections`, and `shop.published_locales` render blank in agent templates!). |
+| [`templates/llms.txt.liquid`](./templates/llms.txt.liquid) | Optional `/llms.txt`-only override (also uses Shopify's restricted `agents.*` object) when `/llms.txt` must diverge from `/agents.md`. |
 | [`snippets/hreflang-conflict-checklist.md`](./snippets/hreflang-conflict-checklist.md) | Step-by-step Liquid debugging runbook to eliminate duplicate `hreflang` codes, `/en-xx/` subfolder cannibalization, non-self canonicals, and orphaned Weglot/Transcy/Langify scripts on a duplicate staging theme. |
 | [`benchmarks/2026-12-shopify-42-stores-summary.md`](./benchmarks/2026-12-shopify-42-stores-summary.md) | Sanitized Dec 2026 telemetry summary across 42 live cross-border Shopify storefronts and 86 recent 1–3★ translation-app reviews. |
 

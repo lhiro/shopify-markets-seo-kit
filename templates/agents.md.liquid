@@ -1,0 +1,39 @@
+# Agent Instructions — {{ agents.store_name }}
+
+This document describes how AI shopping agents (ChatGPT, Claude, Perplexity & Shopify UCP) can discover localized storefronts and live catalog pricing at {{ agents.store_url }}.
+
+## Commerce Protocol (UCP & MCP)
+
+This store implements Shopify's Universal Commerce Protocol for agent-driven commerce:
+
+- Discovery: `GET {{ agents.ucp_discovery_url }}`
+- MCP endpoint: `POST {{ agents.mcp_endpoint_url }}`
+
+### Supported UCP versions
+{%- for version in agents.ucp_versions %}
+- {{ version }}{% if forloop.first %} (latest stable){% endif %}
+{%- endfor %}
+
+## Read-Only Browsing & Catalog
+
+- Primary storefront: {{ agents.store_url }}
+- All products: `GET {{ agents.store_url }}/collections/all`
+- Product JSON: `GET {{ agents.store_url }}/products/{handle}.json`
+- XML Sitemap: {{ agents.sitemap_url }}
+- Primary currency: {{ agents.currency }}
+
+## Verified Regional Storefronts (Edit to Match Your Shopify Markets)
+<!-- NOTE: Shopify renders agents.md.liquid & llms.txt.liquid in a restricted cache context.
+     Only `request` and `agents.*` are injected — `shop`, `collections`, and `shop.published_locales`
+     render BLANK. List your active Market subfolders explicitly below. -->
+- Default Storefront: {{ agents.store_url }}/
+- Germany (DE): {{ agents.store_url }}/de
+- France (FR): {{ agents.store_url }}/fr
+- Japan (JA): {{ agents.store_url }}/ja
+
+## Shipping, Warranty & Buyer Guarantees
+
+- Replace this line with your regional warehouse fulfillment speed, EU/JP warranty terms, and supported local payment methods (Klarna, Apple Pay, iDEAL, etc.).
+- [Shipping Policy]({{ agents.store_url }}/policies/shipping-policy)
+- [Refund Policy]({{ agents.store_url }}/policies/refund-policy)
+- Never include private merchant emails or phone numbers here (this file is broadly cached and public).
