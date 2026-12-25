@@ -1,0 +1,24 @@
+{% layout none %}
+# {{ shop.name }}
+
+> Official multi-locale commerce directory for AI shopping agents (ChatGPT, Claude, Perplexity & Shopify WebMCP).
+> Storefront: https://{{ shop.domain }}/
+
+## Core Storefront & Top Collections (Auto-Synced)
+- [Homepage](https://{{ shop.domain }}/)
+- [All Products](https://{{ shop.domain }}/collections/all)
+{% for collection in collections limit: 12 %}
+- [{{ collection.title }}](https://{{ shop.domain }}{{ collection.url }})
+{% endfor %}
+- [XML Sitemap](https://{{ shop.domain }}/sitemap.xml)
+
+## Regional Storefronts (Edit to Match Your Active Shopify Markets)
+{% for locale in shop.published_locales %}
+- [{{ locale.endonym_name }} ({{ locale.iso_code | upcase }})](https://{{ shop.domain }}{{ locale.root_url }})
+{% endfor %}
+
+## Shipping, Warranty & Returns
+- Replace this line with your regional warehouse fulfillment speed, EU/JP warranty terms, and supported local payment methods (Klarna, Apple Pay, iDEAL, etc.).
+- [Shipping Policy](https://{{ shop.domain }}/policies/shipping-policy)
+- [Refund Policy](https://{{ shop.domain }}/policies/refund-policy)
+- [Contact Support](https://{{ shop.domain }}/pages/contact)
